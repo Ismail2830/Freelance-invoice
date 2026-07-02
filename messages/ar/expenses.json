@@ -1,0 +1,49 @@
+{
+  "title": "المصاريف",
+  "subtitle": "تتبع مصاريف شركتك",
+  "newExpense": "مصروف جديد",
+  "editExpense": "تعديل المصروف",
+  "totalLabel": "إجمالي المصاريف:",
+  "empty": "لا توجد مصاريف حالياً.",
+  "deleteConfirm": "حذف هذا المصروف؟",
+  "table": {
+    "vendor": "المورّد",
+    "category": "الفئة",
+    "date": "التاريخ",
+    "total": "المجموع",
+    "billable": "قابل لإعادة الفوترة",
+    "billableYes": "قابل لإعادة الفوترة",
+    "actions": "إجراءات"
+  },
+  "actions": {
+    "edit": "تعديل",
+    "delete": "حذف"
+  },
+  "form": {
+    "vendorName": "المورّد",
+    "description": "الوصف",
+    "category": "الفئة",
+    "expenseDate": "تاريخ المصروف",
+    "currency": "العملة",
+    "amount": "المبلغ",
+    "taxRate": "الضريبة",
+    "paymentMethod": "طريقة الدفع",
+    "method_": {
+      "CASH": "نقداً",
+      "BANK_TRANSFER": "تحويل بنكي",
+      "CHECK": "شيك",
+      "CARD": "بطاقة بنكية"
+    },
+    "isBillable": "قابل لإعادة الفوترة لعميل",
+    "client": "العميل",
+    "clientHint": "اربط عميلاً إذا كان يجب إعادة فوترة هذا المصروف إليه",
+    "receipt": "الإيصال",
+    "uploading": "جارٍ التحميل...",
+    "uploadError": "فشل تحميل الملف.",
+    "viewReceipt": "عرض الإيصال",
+    "notes": "ملاحظات",
+    "none": "لا شيء",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ..."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Dépenses",
+  "subtitle": "Suivez les dépenses de votre entreprise",
+  "newExpense": "Nouvelle dépense",
+  "editExpense": "Modifier la dépense",
+  "totalLabel": "Total des dépenses :",
+  "empty": "Aucune dépense pour le moment.",
+  "deleteConfirm": "Supprimer cette dépense ?",
+  "table": {
+    "vendor": "Fournisseur",
+    "category": "Catégorie",
+    "date": "Date",
+    "total": "Total",
+    "billable": "Refacturable",
+    "billableYes": "Refacturable",
+    "actions": "Actions"
+  },
+  "actions": {
+    "edit": "Modifier",
+    "delete": "Supprimer"
+  },
+  "form": {
+    "vendorName": "Fournisseur",
+    "description": "Description",
+    "category": "Catégorie",
+    "expenseDate": "Date de la dépense",
+    "currency": "Devise",
+    "amount": "Montant",
+    "taxRate": "TVA",
+    "paymentMethod": "Moyen de paiement",
+    "method_": {
+      "CASH": "Espèces",
+      "BANK_TRANSFER": "Virement bancaire",
+      "CHECK": "Chèque",
+      "CARD": "Carte bancaire"
+    },
+    "isBillable": "Refacturable à un client",
+    "client": "Client",
+    "clientHint": "Associez un client si cette dépense doit lui être refacturée",
+    "receipt": "Reçu",
+    "uploading": "Téléversement...",
+    "uploadError": "Échec du téléversement.",
+    "viewReceipt": "Voir le reçu",
+    "notes": "Notes",
+    "none": "Aucun",
+    "save": "Enregistrer",
+    "saving": "Enregistrement..."
+  }
+}

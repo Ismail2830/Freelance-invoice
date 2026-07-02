@@ -1,0 +1,38 @@
+{
+  "title": "المقالات",
+  "subtitle": "قم بإدارة كتالوج المنتجات والخدمات الخاص بك",
+  "newItem": "مقال جديد",
+  "editItem": "تعديل المقال",
+  "searchPlaceholder": "البحث عن مقال...",
+  "table": {
+    "name": "الاسم",
+    "sku": "المرجع",
+    "unitPrice": "سعر الوحدة",
+    "taxRate": "الضريبة",
+    "status": "الحالة",
+    "actions": "إجراءات"
+  },
+  "status": {
+    "active": "نشط",
+    "inactive": "غير نشط"
+  },
+  "empty": "لا توجد مقالات حالياً.",
+  "form": {
+    "name": "الاسم",
+    "description": "الوصف",
+    "sku": "المرجع (SKU)",
+    "unitPrice": "سعر الوحدة",
+    "currency": "العملة",
+    "unit": "الوحدة",
+    "unitPlaceholder": "مثال: ساعة، وحدة، يوم",
+    "defaultTaxRate": "نسبة الضريبة الافتراضية",
+    "none": "لا شيء",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ..."
+  },
+  "actions": {
+    "deactivate": "تعطيل",
+    "activate": "تفعيل",
+    "edit": "تعديل"
+  }
+}

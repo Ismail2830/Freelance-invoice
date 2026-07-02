@@ -1,0 +1,650 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Tenancy & Identity ─────────────────────────────────────
+
+model Organization {
+  id   String @id @default(cuid())
+  name String
+  slug String @unique
+
+  legalName    String?
+  email        String?
+  phone        String?
+  addressLine1 String?
+  addressLine2 String?
+  city         String?
+  postalCode   String?
+  country      String  @default("MA")
+
+  // Morocco legal identifiers — printed on invoice PDFs
+  ice     String? // Identifiant Commun de l'Entreprise
+  rc      String? // Registre de Commerce
+  rcCity  String? // ville du RC
+  ifiscal String? // Identifiant Fiscal (IF)
+  patente String?
+  cnss    String?
+
+  defaultCurrency      String  @default("MAD")
+  fiscalYearStartMonth Int     @default(1)
+  logoUrl              String?
+  invoiceFooterNote    String?
+
+  // Payment reminder settings — day offsets relative to the invoice due date
+  // (negative = before, positive = after). Checked daily by the reminders cron.
+  remindersEnabled      Boolean @default(false)
+  reminderDaysBeforeDue Int[]   @default([3])
+  reminderDaysAfterDue  Int[]   @default([3, 7, 14])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberships              Membership[]
+  clients                  Client[]
+  items                    Item[]
+  taxRates                 TaxRate[]
+  invoices                 Invoice[]
+  estimates                Estimate[]
+  invoiceCounters          InvoiceCounter[]
+  estimateCounters         EstimateCounter[]
+  clientPortalAccess       ClientPortalAccess[]
+  auditLogs                AuditLog[]
+  payments                 Payment[]
+  paymentProviderConfigs   PaymentProviderConfig[]
+  recurringInvoiceProfiles RecurringInvoiceProfile[]
+  expenseCategories        ExpenseCategory[]
+  expenses                 Expense[]
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  name          String?
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  memberships Membership[]
+  accounts    Account[]
+  sessions    Session[]
+}
+
+enum OrgRole {
+  OWNER
+  ADMIN
+  STAFF
+}
+
+model Membership {
+  id             String   @id @default(cuid())
+  userId         String
+  organizationId String
+  role           OrgRole  @default(STAFF)
+  createdAt      DateTime @default(now())
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+}
+
+// Separate identity space for client-portal end users (lower privilege, not staff)
+model ClientPortalUser {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  name          String?
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accessGrants ClientPortalAccess[]
+}
+
+// Join: a portal user <-> a Client record within a specific org
+model ClientPortalAccess {
+  id                 String   @id @default(cuid())
+  clientPortalUserId String
+  organizationId     String
+  clientId           String
+  createdAt          DateTime @default(now())
+
+  clientPortalUser ClientPortalUser @relation(fields: [clientPortalUserId], references: [id], onDelete: Cascade)
+  organization     Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  client           Client           @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@unique([clientPortalUserId, clientId])
+  @@index([organizationId])
+}
+
+// ─── CRM-lite ───────────────────────────────────────────────
+
+model Client {
+  id             String  @id @default(cuid())
+  organizationId String
+  displayName    String
+  companyName    String?
+  email          String?
+  phone          String?
+  addressLine1   String?
+  addressLine2   String?
+  city           String?
+  postalCode     String?
+  country        String  @default("MA")
+
+  // Moroccan B2B identifiers for the client (needed for compliant B2B invoices)
+  ice     String?
+  ifiscal String?
+
+  currency         String   @default("MAD")
+  defaultTaxRateId String?
+  notes            String?
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  organization             Organization              @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  defaultTaxRate           TaxRate?                  @relation(fields: [defaultTaxRateId], references: [id])
+  portalAccess             ClientPortalAccess[]
+  invoices                 Invoice[]
+  estimates                Estimate[]
+  recurringInvoiceProfiles RecurringInvoiceProfile[]
+  expenses                 Expense[]
+
+  @@index([organizationId])
+}
+
+// ─── Catalog ────────────────────────────────────────────────
+
+model Item {
+  id               String   @id @default(cuid())
+  organizationId   String
+  name             String
+  description      String?
+  sku              String?
+  unitPrice        Decimal  @db.Decimal(14, 2)
+  currency         String   @default("MAD")
+  defaultTaxRateId String?
+  unit             String?
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  organization          Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  defaultTaxRate        TaxRate?               @relation(fields: [defaultTaxRateId], references: [id])
+  invoiceLines          InvoiceLine[]
+  estimateLines         EstimateLine[]
+  recurringInvoiceLines RecurringInvoiceLine[]
+
+  @@index([organizationId])
+}
+
+// ─── Tax Rates (Morocco TVA) ────────────────────────────────
+
+model TaxRate {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String // e.g. "TVA 20%", "Exonéré"
+  rate           Decimal  @db.Decimal(5, 2) // 20.00, 14.00, 10.00, 7.00, 0.00
+  isExempt       Boolean  @default(false)
+  isDefault      Boolean  @default(false)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  organization          Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  clients               Client[]
+  items                 Item[]
+  invoiceLines          InvoiceLine[]
+  estimateLines         EstimateLine[]
+  recurringInvoiceLines RecurringInvoiceLine[]
+  expenses              Expense[]
+
+  @@index([organizationId])
+}
+
+// ─── Legal Numbering (assigned starting Phase 3, initialized at org creation) ───
+
+model InvoiceCounter {
+  id             String   @id @default(cuid())
+  organizationId String
+  series         String   @default("DEFAULT")
+  currentValue   Int      @default(0)
+  prefix         String   @default("")
+  padding        Int      @default(5)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, series])
+}
+
+model EstimateCounter {
+  id             String @id @default(cuid())
+  organizationId String
+  series         String @default("DEFAULT")
+  currentValue   Int    @default(0)
+  prefix         String @default("DEV-")
+  padding        Int    @default(5)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, series])
+}
+
+// ─── Invoicing ──────────────────────────────────────────────
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  VIEWED
+  PARTIAL
+  PAID
+  OVERDUE
+  VOID
+}
+
+model Invoice {
+  id             String @id @default(cuid())
+  organizationId String
+  clientId       String
+
+  // Legal sequential number — null while DRAFT, assigned atomically on finalize.
+  // Immutable once set (enforced by a DB trigger, see migration).
+  invoiceNumber    String?
+  invoiceNumberSeq Int?
+
+  status   InvoiceStatus @default(DRAFT)
+  currency String        @default("MAD")
+
+  issueDate DateTime
+  dueDate   DateTime?
+
+  subtotal   Decimal @db.Decimal(14, 2)
+  taxTotal   Decimal @db.Decimal(14, 2)
+  total      Decimal @db.Decimal(14, 2)
+  amountPaid Decimal @default(0) @db.Decimal(14, 2)
+  balanceDue Decimal @db.Decimal(14, 2)
+
+  notes              String?
+  termsAndConditions String?
+
+  // Set when this invoice was auto-generated by a recurring profile.
+  recurringProfileId String?
+
+  finalizedAt DateTime?
+  voidedAt    DateTime?
+  voidReason  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization          Organization             @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  client                Client                   @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  lines                 InvoiceLine[]
+  convertedFromEstimate Estimate?
+  payments              Payment[]
+  recurringProfile      RecurringInvoiceProfile? @relation(fields: [recurringProfileId], references: [id], onDelete: SetNull)
+  reminderLogs          InvoiceReminderLog[]
+
+  @@unique([organizationId, invoiceNumber])
+  @@index([organizationId, status])
+  @@index([organizationId, clientId])
+  @@index([recurringProfileId])
+}
+
+model InvoiceLine {
+  id            String  @id @default(cuid())
+  invoiceId     String
+  itemId        String?
+  description   String
+  quantity      Decimal @db.Decimal(12, 2)
+  unitPrice     Decimal @db.Decimal(14, 2)
+  taxRateId     String?
+  lineSubtotal  Decimal @db.Decimal(14, 2)
+  lineTaxAmount Decimal @db.Decimal(14, 2)
+  lineTotal     Decimal @db.Decimal(14, 2)
+  sortOrder     Int     @default(0)
+
+  invoice Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  item    Item?    @relation(fields: [itemId], references: [id])
+  taxRate TaxRate? @relation(fields: [taxRateId], references: [id])
+
+  @@index([invoiceId])
+}
+
+// ─── Estimates ──────────────────────────────────────────────
+
+enum EstimateStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  DECLINED
+  EXPIRED
+  CONVERTED
+}
+
+model Estimate {
+  id             String @id @default(cuid())
+  organizationId String
+  clientId       String
+
+  estimateNumber    String?
+  estimateNumberSeq Int?
+
+  status   EstimateStatus @default(DRAFT)
+  currency String         @default("MAD")
+
+  issueDate  DateTime
+  expiryDate DateTime?
+
+  subtotal Decimal @db.Decimal(14, 2)
+  taxTotal Decimal @db.Decimal(14, 2)
+  total    Decimal @db.Decimal(14, 2)
+
+  notes String?
+
+  convertedInvoiceId String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization       Organization   @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  client             Client         @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  convertedToInvoice Invoice?       @relation(fields: [convertedInvoiceId], references: [id], onDelete: SetNull)
+  lines              EstimateLine[]
+
+  @@unique([organizationId, estimateNumber])
+  @@index([organizationId, status])
+  @@index([organizationId, clientId])
+}
+
+model EstimateLine {
+  id            String  @id @default(cuid())
+  estimateId    String
+  itemId        String?
+  description   String
+  quantity      Decimal @db.Decimal(12, 2)
+  unitPrice     Decimal @db.Decimal(14, 2)
+  taxRateId     String?
+  lineSubtotal  Decimal @db.Decimal(14, 2)
+  lineTaxAmount Decimal @db.Decimal(14, 2)
+  lineTotal     Decimal @db.Decimal(14, 2)
+  sortOrder     Int     @default(0)
+
+  estimate Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+  item     Item?    @relation(fields: [itemId], references: [id])
+  taxRate  TaxRate? @relation(fields: [taxRateId], references: [id])
+
+  @@index([estimateId])
+}
+
+// ─── Payments ───────────────────────────────────────────────
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  CASH
+  CHECK
+  STRIPE
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  organizationId String
+  invoiceId      String
+  amount         Decimal       @db.Decimal(14, 2)
+  currency       String        @default("MAD")
+  method         PaymentMethod
+  paidAt         DateTime      @default(now())
+  reference      String?
+  notes          String?
+
+  // Stripe-specific correlation (nullable for manual methods). Unique so a
+  // webhook retry can't double-record the same payment.
+  stripePaymentIntentId String? @unique
+  stripeChargeId        String?
+
+  recordedByUserId String?
+
+  createdAt DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invoice      Invoice      @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, invoiceId])
+}
+
+enum PaymentProviderType {
+  STRIPE
+  MANUAL
+}
+
+model PaymentProviderConfig {
+  id             String              @id @default(cuid())
+  organizationId String
+  provider       PaymentProviderType
+  isEnabled      Boolean             @default(false)
+
+  // Secrets stored encrypted at rest (AES-256-GCM, see src/lib/crypto.ts) —
+  // never plaintext. Publishable key is not sensitive.
+  encryptedSecretKey     String?
+  publishableKey         String?
+  webhookSecretEncrypted String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, provider])
+}
+
+// ─── Recurring Invoices ─────────────────────────────────────
+
+enum RecurrenceFrequency {
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
+
+enum RecurringProfileStatus {
+  ACTIVE
+  PAUSED
+  ENDED
+}
+
+model RecurringInvoiceProfile {
+  id             String @id @default(cuid())
+  organizationId String
+  clientId       String
+
+  name      String // internal label, not shown to the client
+  currency  String              @default("MAD")
+  frequency RecurrenceFrequency
+
+  startDate       DateTime
+  endDate         DateTime?
+  nextRunDate     DateTime
+  lastGeneratedAt DateTime?
+  status          RecurringProfileStatus @default(ACTIVE)
+
+  // Days after generation's issue date to set as the generated invoice's due date.
+  dueInDays    Int     @default(30)
+  // If true, generated invoices are auto-finalized (assigned a legal number,
+  // status SENT) instead of left as an editable draft.
+  autoFinalize Boolean @default(true)
+
+  notes              String?
+  termsAndConditions String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization      Organization           @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  client            Client                 @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  lines             RecurringInvoiceLine[]
+  generatedInvoices Invoice[]
+
+  @@index([organizationId, status])
+  @@index([nextRunDate])
+}
+
+model RecurringInvoiceLine {
+  id          String  @id @default(cuid())
+  profileId   String
+  itemId      String?
+  description String
+  quantity    Decimal @db.Decimal(12, 2)
+  unitPrice   Decimal @db.Decimal(14, 2)
+  taxRateId   String?
+  sortOrder   Int     @default(0)
+
+  profile RecurringInvoiceProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  item    Item?                   @relation(fields: [itemId], references: [id])
+  taxRate TaxRate?                @relation(fields: [taxRateId], references: [id])
+
+  @@index([profileId])
+}
+
+// ─── Reminders ──────────────────────────────────────────────
+
+enum ReminderType {
+  UPCOMING_DUE
+  OVERDUE
+}
+
+model InvoiceReminderLog {
+  id         String       @id @default(cuid())
+  invoiceId  String
+  type       ReminderType
+  daysOffset Int // negative = days before due, positive = days after due
+  sentAt     DateTime     @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@unique([invoiceId, type, daysOffset])
+}
+
+// ─── Expenses ───────────────────────────────────────────────
+
+enum ExpensePaymentMethod {
+  BANK_TRANSFER
+  CASH
+  CHECK
+  CARD
+}
+
+model ExpenseCategory {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  expenses     Expense[]
+
+  @@index([organizationId])
+}
+
+model Expense {
+  id             String  @id @default(cuid())
+  organizationId String
+  categoryId     String?
+  clientId       String?
+
+  vendorName  String
+  description String?
+  expenseDate DateTime
+  currency    String   @default("MAD")
+
+  amount      Decimal @db.Decimal(14, 2)
+  taxRateId   String?
+  taxAmount   Decimal @default(0) @db.Decimal(14, 2)
+  totalAmount Decimal @db.Decimal(14, 2)
+
+  paymentMethod ExpensePaymentMethod @default(CASH)
+  // Marks an expense as rebillable to the client (informational for now —
+  // converting it into an invoice line is a possible future addition).
+  isBillable    Boolean              @default(false)
+  receiptUrl    String?
+  notes         String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  category     ExpenseCategory? @relation(fields: [categoryId], references: [id])
+  client       Client?          @relation(fields: [clientId], references: [id])
+  taxRate      TaxRate?         @relation(fields: [taxRateId], references: [id])
+
+  @@index([organizationId, expenseDate])
+  @@index([organizationId, categoryId])
+}
+
+// ─── Audit ──────────────────────────────────────────────────
+
+model AuditLog {
+  id             String   @id @default(cuid())
+  organizationId String
+  actorUserId    String?
+  actorType      String // "STAFF" | "CLIENT_PORTAL" | "SYSTEM"
+  action         String // e.g. "invoice.finalize", "org.create"
+  entityType     String
+  entityId       String
+  metadata       Json?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, entityType, entityId])
+  @@index([organizationId, createdAt])
+}
+
+// ─── Auth.js required tables (staff side) ──────────────────
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}

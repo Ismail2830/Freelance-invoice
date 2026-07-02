@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "title": "Espace client"
+  },
+  "login": {
+    "title": "Espace client",
+    "subtitle": "Connectez-vous pour consulter vos factures et devis",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion..."
+  },
+  "dashboard": {
+    "title": "Mon espace",
+    "subtitle": "Consultez vos factures et devis",
+    "invoicesSection": "Factures",
+    "estimatesSection": "Devis"
+  },
+  "invoice": {
+    "billedTo": "Facturé à",
+    "payOnline": "Payer en ligne",
+    "redirecting": "Redirection..."
+  },
+  "estimate": {
+    "preparedFor": "Préparé pour",
+    "accept": "Accepter",
+    "decline": "Refuser"
+  }
+}

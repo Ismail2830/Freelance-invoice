@@ -1,0 +1,139 @@
+{
+  "nav": {
+    "organization": "الشركة",
+    "members": "الأعضاء",
+    "taxRates": "نسب الضريبة",
+    "paymentProviders": "المدفوعات",
+    "reminders": "التذكيرات",
+    "expenseCategories": "فئات المصاريف"
+  },
+  "organization": {
+    "title": "ملف الشركة",
+    "subtitle": "تظهر هذه المعلومات في فواتيرك وعروض أسعارك",
+    "sectionGeneral": "معلومات عامة",
+    "name": "اسم الشركة",
+    "legalName": "الاسم القانوني",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "sectionAddress": "العنوان",
+    "addressLine1": "العنوان",
+    "addressLine2": "تكملة العنوان",
+    "city": "المدينة",
+    "postalCode": "الرمز البريدي",
+    "sectionLegal": "المعرفات القانونية (المغرب)",
+    "ice": "ICE (المعرف الموحد للمقاولة)",
+    "rc": "RC (السجل التجاري)",
+    "rcCity": "مدينة السجل التجاري",
+    "ifiscal": "IF (المعرف الضريبي)",
+    "patente": "الباتنتا",
+    "cnss": "CNSS",
+    "sectionBilling": "الفوترة",
+    "defaultCurrency": "العملة الافتراضية",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ...",
+    "saved": "تم حفظ التغييرات."
+  },
+  "members": {
+    "title": "أعضاء الفريق",
+    "subtitle": "قم بإدارة الأعضاء الذين لديهم صلاحية الوصول إلى مساحة ISM Invoice الخاصة بك",
+    "table": {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "role": "الدور",
+      "actions": "إجراءات"
+    },
+    "role": {
+      "OWNER": "مالك",
+      "ADMIN": "مسؤول",
+      "STAFF": "موظف"
+    },
+    "addMember": "إضافة عضو",
+    "addMemberTitle": "إضافة عضو",
+    "addMemberDescription": "أنشئ وصولاً لعضو جديد في الفريق.",
+    "name": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "temporaryPassword": "كلمة مرور مؤقتة",
+    "role_": "الدور",
+    "create": "إنشاء",
+    "creating": "جارٍ الإنشاء...",
+    "cancel": "إلغاء",
+    "remove": "إزالة",
+    "onlyOwnerAdmin": "فقط المالكون والمسؤولون يمكنهم إدارة الأعضاء."
+  },
+  "taxRates": {
+    "title": "نسب الضريبة",
+    "subtitle": "قم بإدارة نسب الضريبة المغربية المستخدمة في فواتيرك",
+    "table": {
+      "name": "الاسم",
+      "rate": "النسبة",
+      "default": "افتراضي",
+      "status": "الحالة",
+      "actions": "إجراءات"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "setDefault": "تعيين كافتراضي",
+    "isDefault": "افتراضي",
+    "deactivate": "تعطيل",
+    "activate": "تفعيل",
+    "addRate": "إضافة نسبة",
+    "addRateTitle": "إضافة نسبة ضريبة",
+    "name": "الاسم",
+    "rate": "النسبة (%)",
+    "isExempt": "معفى من الضريبة",
+    "create": "إنشاء",
+    "creating": "جارٍ الإنشاء...",
+    "cancel": "إلغاء"
+  },
+  "paymentProviders": {
+    "title": "المدفوعات",
+    "subtitle": "قم بإعداد Stripe لقبول المدفوعات عبر الإنترنت على فواتيرك",
+    "stripeTitle": "Stripe",
+    "enable": "تفعيل Stripe",
+    "secretKey": "المفتاح السري",
+    "secretKeyPlaceholder": "sk_live_...",
+    "secretKeyCurrent": "المفتاح الحالي",
+    "secretKeyHint": "اتركه فارغاً للاحتفاظ بالمفتاح الحالي",
+    "publishableKey": "المفتاح العام",
+    "webhookSecret": "سر الويب هوك",
+    "webhookSecretHint": "اتركه فارغاً للاحتفاظ بالسر الحالي",
+    "webhookUrl": "عنوان URL للويب هوك المطلوب إعداده في لوحة تحكم Stripe",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ...",
+    "saved": "تم حفظ التغييرات."
+  },
+  "reminders": {
+    "title": "التذكيرات",
+    "subtitle": "أرسل تذكيرات دفع تلقائية إلى عملائك",
+    "enable": "تفعيل التذكيرات التلقائية",
+    "daysBeforeDue": "أيام قبل الاستحقاق",
+    "daysBeforeDueHint": "قائمة أرقام مفصولة بفواصل، مثال: 3",
+    "daysAfterDue": "أيام بعد الاستحقاق",
+    "daysAfterDueHint": "قائمة أرقام مفصولة بفواصل، مثال: 3, 7, 14",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ..."
+  },
+  "expenseCategories": {
+    "title": "فئات المصاريف",
+    "subtitle": "نظّم مصاريفك حسب الفئة",
+    "table": {
+      "name": "الاسم",
+      "status": "الحالة",
+      "actions": "إجراءات"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "deactivate": "تعطيل",
+    "activate": "تفعيل",
+    "addCategory": "إضافة فئة",
+    "addCategoryTitle": "إضافة فئة مصاريف",
+    "name": "الاسم",
+    "create": "إنشاء",
+    "creating": "جارٍ الإنشاء...",
+    "empty": "لا توجد فئات حالياً."
+  }
+}

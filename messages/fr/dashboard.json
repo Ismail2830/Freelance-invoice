@@ -1,0 +1,23 @@
+{
+  "welcome": "Bienvenue sur ISM Invoice",
+  "emptyState": "Aucune donnée pour le moment",
+  "greeting": "Bonjour, {name}",
+  "stats": {
+    "paidThisMonth": "Encaissé ce mois-ci",
+    "outstanding": "En attente",
+    "overdue": "En retard",
+    "drafts": "Brouillons",
+    "invoiceCount": "{count, plural, =0 {aucune facture} one {# facture} other {# factures}}"
+  },
+  "revenueChart": {
+    "title": "Encaissements des 6 derniers mois",
+    "total": "Encaissé"
+  },
+  "upcoming": {
+    "title": "Prochaines factures récurrentes",
+    "empty": "Aucun profil récurrent actif."
+  },
+  "recentInvoices": {
+    "title": "Factures récentes"
+  }
+}

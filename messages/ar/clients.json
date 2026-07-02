@@ -1,0 +1,53 @@
+{
+  "title": "العملاء",
+  "subtitle": "قم بإدارة عملائك ومعلومات الفوترة الخاصة بهم",
+  "newClient": "عميل جديد",
+  "editClient": "تعديل العميل",
+  "searchPlaceholder": "البحث عن عميل...",
+  "table": {
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "city": "المدينة",
+    "status": "الحالة",
+    "actions": "إجراءات"
+  },
+  "status": {
+    "active": "نشط",
+    "inactive": "غير نشط"
+  },
+  "empty": "لا يوجد عملاء حالياً.",
+  "form": {
+    "sectionGeneral": "معلومات عامة",
+    "displayName": "اسم العرض",
+    "companyName": "الاسم القانوني",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "sectionAddress": "العنوان",
+    "addressLine1": "العنوان",
+    "addressLine2": "تكملة العنوان",
+    "city": "المدينة",
+    "postalCode": "الرمز البريدي",
+    "sectionLegal": "المعرفات القانونية (B2B)",
+    "ice": "ICE",
+    "ifiscal": "IF",
+    "sectionBilling": "الفوترة",
+    "currency": "العملة",
+    "defaultTaxRate": "نسبة الضريبة الافتراضية",
+    "notes": "ملاحظات",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ...",
+    "none": "لا شيء"
+  },
+  "actions": {
+    "deactivate": "تعطيل",
+    "activate": "تفعيل",
+    "edit": "تعديل"
+  },
+  "portal": {
+    "invite": "دعوة إلى بوابة العميل",
+    "resend": "إعادة إرسال الوصول",
+    "inviting": "جارٍ الإرسال...",
+    "invited": "تم إرسال الدعوة إلى {email}.",
+    "accessGranted": "الوصول إلى البوابة نشط ({email})"
+  }
+}

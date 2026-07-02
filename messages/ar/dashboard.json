@@ -1,0 +1,23 @@
+{
+  "welcome": "مرحباً بك في ISM Invoice",
+  "emptyState": "لا توجد بيانات حالياً",
+  "greeting": "مرحباً، {name}",
+  "stats": {
+    "paidThisMonth": "المحصّل هذا الشهر",
+    "outstanding": "قيد الانتظار",
+    "overdue": "متأخر",
+    "drafts": "المسودات",
+    "invoiceCount": "{count, plural, =0 {لا فواتير} one {فاتورة واحدة} other {# فواتير}}"
+  },
+  "revenueChart": {
+    "title": "التحصيلات خلال آخر 6 أشهر",
+    "total": "المحصّل"
+  },
+  "upcoming": {
+    "title": "الفواتير المتكررة القادمة",
+    "empty": "لا يوجد ملف تعريف متكرر نشط."
+  },
+  "recentInvoices": {
+    "title": "الفواتير الأخيرة"
+  }
+}

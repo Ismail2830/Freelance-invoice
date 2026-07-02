@@ -1,0 +1,36 @@
+{
+  "title": "Rapports",
+  "subtitle": "Analysez l'activité de votre entreprise",
+  "empty": "Aucune donnée pour cette période.",
+  "tabs": {
+    "revenue": "Chiffre d'affaires",
+    "tax": "TVA",
+    "aging": "Balance âgée",
+    "expenses": "Dépenses"
+  },
+  "revenue": {
+    "totalInvoiced": "Total facturé",
+    "totalCollected": "Total encaissé"
+  },
+  "tax": {
+    "title": "TVA collectée par taux",
+    "rate": "Taux",
+    "base": "Base HT",
+    "collected": "TVA collectée",
+    "total": "Total"
+  },
+  "aging": {
+    "title": "Balance âgée des créances clients",
+    "client": "Client",
+    "current": "Non échu",
+    "d30": "1-30 jours",
+    "d60": "31-60 jours",
+    "d90": "60+ jours",
+    "total": "Total"
+  },
+  "expenses": {
+    "title": "Dépenses par catégorie",
+    "category": "Catégorie",
+    "total": "Total"
+  }
+}

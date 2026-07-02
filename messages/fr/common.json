@@ -1,0 +1,29 @@
+{
+  "appName": "ISM Invoice",
+  "tagline": "Facturation simple et conforme pour les entreprises marocaines",
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "clients": "Clients",
+    "invoices": "Factures",
+    "recurringInvoices": "Récurrentes",
+    "estimates": "Devis",
+    "expenses": "Dépenses",
+    "reports": "Rapports",
+    "settings": "Paramètres"
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "create": "Créer",
+    "download": "Télécharger",
+    "send": "Envoyer",
+    "signOut": "Se déconnecter"
+  },
+  "localeSwitcher": {
+    "label": "Langue",
+    "fr": "Français",
+    "ar": "العربية"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Factures récurrentes",
+  "subtitle": "Automatisez la facturation de vos clients réguliers",
+  "newProfile": "Nouveau profil récurrent",
+  "empty": "Aucun profil récurrent pour le moment.",
+  "table": {
+    "name": "Nom",
+    "client": "Client",
+    "frequency": "Fréquence",
+    "nextRunDate": "Prochaine génération",
+    "total": "Total",
+    "status": "Statut"
+  },
+  "status": {
+    "ACTIVE": "Actif",
+    "PAUSED": "En pause",
+    "ENDED": "Terminé"
+  },
+  "form": {
+    "name": "Nom du profil",
+    "client": "Client",
+    "selectClient": "Sélectionner un client",
+    "currency": "Devise",
+    "frequency": "Fréquence",
+    "frequency_": {
+      "WEEKLY": "Hebdomadaire",
+      "MONTHLY": "Mensuelle",
+      "QUARTERLY": "Trimestrielle",
+      "YEARLY": "Annuelle"
+    },
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "endDateHint": "Laissez vide pour une durée indéterminée",
+    "dueInDays": "Échéance (jours après émission)",
+    "autoFinalize": "Finaliser et envoyer automatiquement les factures générées",
+    "lines": "Lignes de facture",
+    "addLine": "Ajouter une ligne",
+    "removeLine": "Supprimer",
+    "item": "Article",
+    "customItem": "Article personnalisé",
+    "description": "Description",
+    "quantity": "Quantité",
+    "unitPrice": "Prix unitaire",
+    "taxRate": "TVA",
+    "none": "Aucun",
+    "lineTotal": "Total",
+    "subtotal": "Sous-total",
+    "taxTotal": "Total TVA",
+    "total": "Total",
+    "notes": "Notes",
+    "termsAndConditions": "Conditions générales",
+    "save": "Enregistrer",
+    "saving": "Enregistrement..."
+  },
+  "detail": {
+    "generatedInvoices": "Factures générées",
+    "generatedIssueDate": "Date d'émission",
+    "generateNow": "Générer maintenant",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "end": "Terminer",
+    "endConfirm": "Terminer ce profil récurrent ? Aucune nouvelle facture ne sera générée.",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer ce profil récurrent ?",
+    "generated": "Facture générée :",
+    "viewInvoice": "Voir la facture"
+  }
+}

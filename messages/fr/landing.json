@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "features": "Fonctionnalités",
+    "localization": "Maroc",
+    "pricing": "Tarifs",
+    "login": "Se connecter",
+    "getStarted": "Commencer gratuitement"
+  },
+  "hero": {
+    "badge": "Conçu pour les entreprises marocaines",
+    "title": "La facturation en ligne, simple et conforme",
+    "subtitle": "Créez des factures et devis conformes à la réglementation marocaine, suivez vos paiements et vos dépenses, et faites-vous payer plus vite — en français et en arabe.",
+    "ctaPrimary": "Commencer gratuitement",
+    "ctaSecondary": "Se connecter",
+    "note": "Aucune carte bancaire requise"
+  },
+  "preview": {
+    "invoice": "Facture",
+    "number": "N° FAC-00042",
+    "status": "Payée",
+    "billedTo": "Facturé à",
+    "client": "Atelier Bois Marrakech",
+    "item1": "Prestation de conseil",
+    "item2": "Hébergement mensuel",
+    "subtotal": "Sous-total",
+    "tax": "TVA 20%",
+    "total": "Total",
+    "paid": "Encaissé"
+  },
+  "localization": {
+    "title": "Pensé pour le Maroc, de A à Z",
+    "subtitle": "Toutes les spécificités locales sont intégrées nativement, sans configuration compliquée.",
+    "tvaTitle": "Taux de TVA marocains",
+    "tvaDesc": "20 %, 14 %, 10 %, 7 % et exonéré — appliqués et calculés automatiquement sur chaque ligne.",
+    "legalTitle": "Identifiants légaux",
+    "legalDesc": "ICE, RC, IF, Patente et CNSS imprimés sur vos factures pour une conformité totale.",
+    "bilingualTitle": "Français et arabe",
+    "bilingualDesc": "Une interface entièrement bilingue avec prise en charge de l'écriture de droite à gauche.",
+    "currencyTitle": "Dirham marocain",
+    "currencyDesc": "Le MAD par défaut, avec numérotation légale séquentielle et inviolable de vos factures."
+  },
+  "features": {
+    "title": "Tout ce qu'il faut pour gérer votre facturation",
+    "subtitle": "Des factures à l'encaissement, en passant par les dépenses et les rapports.",
+    "invoicingTitle": "Factures conformes",
+    "invoicingDesc": "Numérotation légale séquentielle, PDF professionnels et statuts de paiement en temps réel.",
+    "estimatesTitle": "Devis",
+    "estimatesDesc": "Envoyez des devis et convertissez-les en factures en un seul clic une fois acceptés.",
+    "recurringTitle": "Factures récurrentes",
+    "recurringDesc": "Automatisez la facturation de vos clients réguliers avec des rappels de paiement.",
+    "expensesTitle": "Dépenses",
+    "expensesDesc": "Suivez vos dépenses par catégorie, joignez les reçus et refacturez vos clients.",
+    "paymentsTitle": "Paiements en ligne",
+    "paymentsDesc": "Acceptez les paiements par carte grâce à Stripe et réconciliez-les automatiquement.",
+    "portalTitle": "Portail client",
+    "portalDesc": "Vos clients consultent et règlent leurs factures depuis leur propre espace sécurisé."
+  },
+  "reports": {
+    "badge": "Rapports & tableau de bord",
+    "title": "Une vision claire de votre activité",
+    "subtitle": "Suivez votre chiffre d'affaires, la TVA collectée, la balance âgée de vos clients et vos dépenses — le tout au même endroit.",
+    "point1": "Chiffre d'affaires facturé et encaissé, mois par mois",
+    "point2": "TVA collectée par taux pour vos déclarations",
+    "point3": "Balance âgée des créances clients",
+    "statRevenue": "Encaissé ce mois-ci",
+    "statOutstanding": "En attente",
+    "statOverdue": "En retard"
+  },
+  "cta": {
+    "title": "Prêt à simplifier votre facturation ?",
+    "subtitle": "Créez votre compte en quelques minutes et envoyez votre première facture aujourd'hui.",
+    "button": "Commencer gratuitement"
+  },
+  "footer": {
+    "tagline": "Facturation simple et conforme pour les entreprises marocaines.",
+    "product": "Produit",
+    "features": "Fonctionnalités",
+    "pricing": "Tarifs",
+    "account": "Compte",
+    "login": "Se connecter",
+    "register": "Créer un compte",
+    "clientPortal": "Portail client",
+    "rights": "Tous droits réservés."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Articles",
+  "subtitle": "Gérez votre catalogue de produits et services",
+  "newItem": "Nouvel article",
+  "editItem": "Modifier l'article",
+  "searchPlaceholder": "Rechercher un article...",
+  "table": {
+    "name": "Nom",
+    "sku": "Référence",
+    "unitPrice": "Prix unitaire",
+    "taxRate": "TVA",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif"
+  },
+  "empty": "Aucun article pour le moment.",
+  "form": {
+    "name": "Nom",
+    "description": "Description",
+    "sku": "Référence (SKU)",
+    "unitPrice": "Prix unitaire",
+    "currency": "Devise",
+    "unit": "Unité",
+    "unitPlaceholder": "ex : heure, unité, jour",
+    "defaultTaxRate": "Taux de TVA par défaut",
+    "none": "Aucun",
+    "save": "Enregistrer",
+    "saving": "Enregistrement..."
+  },
+  "actions": {
+    "deactivate": "Désactiver",
+    "activate": "Activer",
+    "edit": "Modifier"
+  }
+}

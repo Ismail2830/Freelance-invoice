@@ -1,0 +1,139 @@
+{
+  "nav": {
+    "organization": "Entreprise",
+    "members": "Membres",
+    "taxRates": "Taux de TVA",
+    "paymentProviders": "Paiements",
+    "reminders": "Rappels",
+    "expenseCategories": "Catégories de dépenses"
+  },
+  "organization": {
+    "title": "Profil de l'entreprise",
+    "subtitle": "Ces informations apparaissent sur vos factures et devis",
+    "sectionGeneral": "Informations générales",
+    "name": "Nom de l'entreprise",
+    "legalName": "Raison sociale",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "sectionAddress": "Adresse",
+    "addressLine1": "Adresse",
+    "addressLine2": "Complément d'adresse",
+    "city": "Ville",
+    "postalCode": "Code postal",
+    "sectionLegal": "Identifiants légaux (Maroc)",
+    "ice": "ICE (Identifiant Commun de l'Entreprise)",
+    "rc": "RC (Registre de Commerce)",
+    "rcCity": "Ville du RC",
+    "ifiscal": "IF (Identifiant Fiscal)",
+    "patente": "Patente",
+    "cnss": "CNSS",
+    "sectionBilling": "Facturation",
+    "defaultCurrency": "Devise par défaut",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "saved": "Modifications enregistrées."
+  },
+  "members": {
+    "title": "Membres de l'équipe",
+    "subtitle": "Gérez les membres qui ont accès à votre espace ISM Invoice",
+    "table": {
+      "name": "Nom",
+      "email": "E-mail",
+      "role": "Rôle",
+      "actions": "Actions"
+    },
+    "role": {
+      "OWNER": "Propriétaire",
+      "ADMIN": "Administrateur",
+      "STAFF": "Employé"
+    },
+    "addMember": "Ajouter un membre",
+    "addMemberTitle": "Ajouter un membre",
+    "addMemberDescription": "Créez un accès pour un nouveau membre de l'équipe.",
+    "name": "Nom complet",
+    "email": "E-mail",
+    "temporaryPassword": "Mot de passe temporaire",
+    "role_": "Rôle",
+    "create": "Créer",
+    "creating": "Création...",
+    "cancel": "Annuler",
+    "remove": "Retirer",
+    "onlyOwnerAdmin": "Seuls les propriétaires et administrateurs peuvent gérer les membres."
+  },
+  "taxRates": {
+    "title": "Taux de TVA",
+    "subtitle": "Gérez les taux de TVA marocains utilisés sur vos factures",
+    "table": {
+      "name": "Nom",
+      "rate": "Taux",
+      "default": "Par défaut",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Actif",
+      "inactive": "Inactif"
+    },
+    "setDefault": "Définir par défaut",
+    "isDefault": "Par défaut",
+    "deactivate": "Désactiver",
+    "activate": "Activer",
+    "addRate": "Ajouter un taux",
+    "addRateTitle": "Ajouter un taux de TVA",
+    "name": "Nom",
+    "rate": "Taux (%)",
+    "isExempt": "Exonéré de TVA",
+    "create": "Créer",
+    "creating": "Création...",
+    "cancel": "Annuler"
+  },
+  "paymentProviders": {
+    "title": "Paiements",
+    "subtitle": "Configurez Stripe pour accepter les paiements en ligne sur vos factures",
+    "stripeTitle": "Stripe",
+    "enable": "Activer Stripe",
+    "secretKey": "Clé secrète",
+    "secretKeyPlaceholder": "sk_live_...",
+    "secretKeyCurrent": "Clé actuelle",
+    "secretKeyHint": "Laissez vide pour conserver la clé actuelle",
+    "publishableKey": "Clé publique",
+    "webhookSecret": "Secret du webhook",
+    "webhookSecretHint": "Laissez vide pour conserver le secret actuel",
+    "webhookUrl": "URL du webhook à configurer dans votre tableau de bord Stripe",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "saved": "Modifications enregistrées."
+  },
+  "reminders": {
+    "title": "Rappels",
+    "subtitle": "Envoyez automatiquement des rappels de paiement à vos clients",
+    "enable": "Activer les rappels automatiques",
+    "daysBeforeDue": "Jours avant l'échéance",
+    "daysBeforeDueHint": "Liste de nombres séparés par des virgules, ex : 3",
+    "daysAfterDue": "Jours après l'échéance",
+    "daysAfterDueHint": "Liste de nombres séparés par des virgules, ex : 3, 7, 14",
+    "save": "Enregistrer",
+    "saving": "Enregistrement..."
+  },
+  "expenseCategories": {
+    "title": "Catégories de dépenses",
+    "subtitle": "Organisez vos dépenses par catégorie",
+    "table": {
+      "name": "Nom",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "status": {
+      "active": "Actif",
+      "inactive": "Inactif"
+    },
+    "deactivate": "Désactiver",
+    "activate": "Activer",
+    "addCategory": "Ajouter une catégorie",
+    "addCategoryTitle": "Ajouter une catégorie de dépense",
+    "name": "Nom",
+    "create": "Créer",
+    "creating": "Création...",
+    "empty": "Aucune catégorie pour le moment."
+  }
+}

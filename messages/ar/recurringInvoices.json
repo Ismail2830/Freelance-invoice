@@ -1,0 +1,68 @@
+{
+  "title": "الفواتير المتكررة",
+  "subtitle": "أتمتة الفوترة لعملائك المنتظمين",
+  "newProfile": "ملف تعريف متكرر جديد",
+  "empty": "لا توجد ملفات تعريف متكررة حالياً.",
+  "table": {
+    "name": "الاسم",
+    "client": "العميل",
+    "frequency": "التكرار",
+    "nextRunDate": "الإنشاء القادم",
+    "total": "المجموع",
+    "status": "الحالة"
+  },
+  "status": {
+    "ACTIVE": "نشط",
+    "PAUSED": "متوقف مؤقتاً",
+    "ENDED": "منتهٍ"
+  },
+  "form": {
+    "name": "اسم الملف",
+    "client": "العميل",
+    "selectClient": "اختر عميلاً",
+    "currency": "العملة",
+    "frequency": "التكرار",
+    "frequency_": {
+      "WEEKLY": "أسبوعي",
+      "MONTHLY": "شهري",
+      "QUARTERLY": "فصلي",
+      "YEARLY": "سنوي"
+    },
+    "startDate": "تاريخ البدء",
+    "endDate": "تاريخ الانتهاء",
+    "endDateHint": "اتركه فارغاً لمدة غير محددة",
+    "dueInDays": "الاستحقاق (أيام بعد الإصدار)",
+    "autoFinalize": "إنهاء وإرسال الفواتير المُنشأة تلقائياً",
+    "lines": "بنود الفاتورة",
+    "addLine": "إضافة بند",
+    "removeLine": "حذف",
+    "item": "المقال",
+    "customItem": "مقال مخصص",
+    "description": "الوصف",
+    "quantity": "الكمية",
+    "unitPrice": "سعر الوحدة",
+    "taxRate": "الضريبة",
+    "none": "لا شيء",
+    "lineTotal": "المجموع",
+    "subtotal": "المجموع الفرعي",
+    "taxTotal": "مجموع الضريبة",
+    "total": "المجموع",
+    "notes": "ملاحظات",
+    "termsAndConditions": "الشروط والأحكام",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ..."
+  },
+  "detail": {
+    "generatedInvoices": "الفواتير المُنشأة",
+    "generatedIssueDate": "تاريخ الإصدار",
+    "generateNow": "إنشاء الآن",
+    "pause": "إيقاف مؤقت",
+    "resume": "استئناف",
+    "end": "إنهاء",
+    "endConfirm": "إنهاء هذا الملف المتكرر؟ لن يتم إنشاء فواتير جديدة.",
+    "delete": "حذف",
+    "deleteConfirm": "حذف هذا الملف المتكرر؟",
+    "generated": "تم إنشاء فاتورة:",
+    "viewInvoice": "عرض الفاتورة"
+  }
+}

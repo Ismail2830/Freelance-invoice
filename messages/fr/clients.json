@@ -1,0 +1,53 @@
+{
+  "title": "Clients",
+  "subtitle": "Gérez vos clients et leurs informations de facturation",
+  "newClient": "Nouveau client",
+  "editClient": "Modifier le client",
+  "searchPlaceholder": "Rechercher un client...",
+  "table": {
+    "name": "Nom",
+    "email": "E-mail",
+    "city": "Ville",
+    "status": "Statut",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif"
+  },
+  "empty": "Aucun client pour le moment.",
+  "form": {
+    "sectionGeneral": "Informations générales",
+    "displayName": "Nom d'affichage",
+    "companyName": "Raison sociale",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "sectionAddress": "Adresse",
+    "addressLine1": "Adresse",
+    "addressLine2": "Complément d'adresse",
+    "city": "Ville",
+    "postalCode": "Code postal",
+    "sectionLegal": "Identifiants légaux (B2B)",
+    "ice": "ICE",
+    "ifiscal": "IF",
+    "sectionBilling": "Facturation",
+    "currency": "Devise",
+    "defaultTaxRate": "Taux de TVA par défaut",
+    "notes": "Notes",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "none": "Aucun"
+  },
+  "actions": {
+    "deactivate": "Désactiver",
+    "activate": "Activer",
+    "edit": "Modifier"
+  },
+  "portal": {
+    "invite": "Inviter au portail client",
+    "resend": "Renvoyer l'accès",
+    "inviting": "Envoi...",
+    "invited": "Invitation envoyée à {email}.",
+    "accessGranted": "Accès portail actif ({email})"
+  }
+}

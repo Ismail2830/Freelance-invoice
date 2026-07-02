@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "title": "فضاء العميل"
+  },
+  "login": {
+    "title": "فضاء العميل",
+    "subtitle": "سجّل الدخول لعرض فواتيرك وعروض أسعارك",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "submit": "تسجيل الدخول",
+    "submitting": "جارٍ تسجيل الدخول..."
+  },
+  "dashboard": {
+    "title": "فضائي",
+    "subtitle": "اطّلع على فواتيرك وعروض أسعارك",
+    "invoicesSection": "الفواتير",
+    "estimatesSection": "عروض الأسعار"
+  },
+  "invoice": {
+    "billedTo": "فاتورة إلى",
+    "payOnline": "الدفع عبر الإنترنت",
+    "redirecting": "جارٍ التحويل..."
+  },
+  "estimate": {
+    "preparedFor": "مُعَدّ لـ",
+    "accept": "قبول",
+    "decline": "رفض"
+  }
+}

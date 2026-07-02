@@ -1,0 +1,29 @@
+{
+  "appName": "ISM Invoice",
+  "tagline": "فوترة بسيطة ومتوافقة مع القوانين للشركات المغربية",
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "clients": "العملاء",
+    "invoices": "الفواتير",
+    "recurringInvoices": "المتكررة",
+    "estimates": "عروض الأسعار",
+    "expenses": "المصاريف",
+    "reports": "التقارير",
+    "settings": "الإعدادات"
+  },
+  "actions": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "create": "إنشاء",
+    "download": "تحميل",
+    "send": "إرسال",
+    "signOut": "تسجيل الخروج"
+  },
+  "localeSwitcher": {
+    "label": "اللغة",
+    "fr": "Français",
+    "ar": "العربية"
+  }
+}
